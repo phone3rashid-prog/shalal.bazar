@@ -9,226 +9,90 @@
   
   <style>
     * { box-sizing: border-box; font-family: 'Cairo', sans-serif; margin: 0; padding: 0; }
-    
-    body {
-      min-height: 100vh;
-      /* خلفية فخمة بتدرج لوني داكن */
-      background: linear-gradient(135deg, #6a0000 0%, #d32f2f 50%, #ff5722 100%);
-      display: flex; justify-content: center; align-items: center; padding: 20px;
-    }
-
-    .container {
-      width: 100%; max-width: 500px; 
-      background: #ffffff;
-      border-radius: 25px; padding: 35px 25px;
-      box-shadow: 0 20px 50px rgba(0,0,0,0.4);
-      position: relative;
-    }
-
-    /* تنسيق رأس الصفحة */
+    body { min-height: 100vh; background: linear-gradient(135deg, #6a0000 0%, #d32f2f 50%, #ff5722 100%); display: flex; justify-content: center; align-items: center; padding: 20px; }
+    .container { width: 100%; max-width: 500px; background: #ffffff; border-radius: 25px; padding: 35px 25px; box-shadow: 0 20px 50px rgba(0,0,0,0.4); position: relative; }
     .header { text-align: center; margin-bottom: 25px; position: relative; }
-    .header::after {
-      content: ''; position: absolute; bottom: -10px; left: 50%; transform: translateX(-50%);
-      width: 60px; height: 4px; background: linear-gradient(90deg, #d32f2f, #ff5722);
-      border-radius: 2px;
-    }
+    .header::after { content: ''; position: absolute; bottom: -10px; left: 50%; transform: translateX(-50%); width: 60px; height: 4px; background: linear-gradient(90deg, #d32f2f, #ff5722); border-radius: 2px; }
     .header > i { font-size: 50px; color: #d32f2f; margin-bottom: 15px; text-shadow: 0 4px 10px rgba(211,47,47,0.3); }
     .header h1 { font-size: 30px; color: #222; font-weight: 900; letter-spacing: 1px; }
     .header p { color: #666; font-size: 16px; font-weight: 700; margin-top: 5px; }
-
-    /* تنسيق رقم الهاتف */
-    .contact-info {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      background: #e8f5e9; /* خلفية خضراء فاتحة */
-      color: #2e7d32; /* لون أخضر داكن */
-      padding: 8px 18px;
-      border-radius: 20px;
-      margin-top: 12px;
-      font-weight: 900;
-      font-size: 17px;
-      border: 1px solid #c8e6c9;
-      text-decoration: none;
-      transition: all 0.3s ease;
-    }
-    .contact-info:hover {
-      background: #c8e6c9;
-      transform: scale(1.05);
-    }
-    .contact-info i {
-      font-size: 18px !important;
-      color: #2e7d32 !important;
-      margin-bottom: 0 !important;
-      text-shadow: none !important;
-    }
-
+    .contact-info { display: inline-flex; align-items: center; justify-content: center; gap: 8px; background: #e8f5e9; color: #2e7d32; padding: 8px 18px; border-radius: 20px; margin-top: 12px; font-weight: 900; font-size: 17px; border: 1px solid #c8e6c9; text-decoration: none; transition: all 0.3s ease; }
+    .contact-info:hover { background: #c8e6c9; transform: scale(1.05); }
+    .contact-info i { font-size: 18px !important; color: #2e7d32 !important; margin-bottom: 0 !important; text-shadow: none !important; }
     form { display: flex; flex-direction: column; }
-    
-    /* تنسيق صندوق الصنف (الكرت) */
-    .item-box {
-      background: #ffffff; 
-      border: 2px solid #f0f0f0; 
-      border-radius: 15px;
-      padding: 20px; 
-      margin-bottom: 20px; 
-      position: relative;
-      box-shadow: 0 5px 15px rgba(0,0,0,0.05);
-      transition: all 0.3s ease;
-      animation: fadeIn 0.4s ease-out;
-    }
+    .item-box { background: #ffffff; border: 2px solid #f0f0f0; border-radius: 15px; padding: 20px; margin-bottom: 20px; position: relative; box-shadow: 0 5px 15px rgba(0,0,0,0.05); transition: all 0.3s ease; animation: fadeIn 0.4s ease-out; }
     .item-box:hover { border-color: #ffcdd2; box-shadow: 0 8px 20px rgba(211,47,47,0.1); }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(10px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
     .row { display: flex; gap: 12px; margin-bottom: 15px; }
-    .col { flex: 1; display: flex; flex-direction: column; }
-    
+    .col { display: flex; flex-direction: column; }
     label { text-align: right; font-weight: 700; font-size: 14px; margin-bottom: 6px; color: #444; }
-    
     .input-group { position: relative; }
-    .input-group i {
-      position: absolute; left: 12px; top: 50%; transform: translateY(-50%);
-      color: #aaa; font-size: 16px; z-index: 2; transition: color 0.3s;
-    }
-
-    input, select, textarea {
-      width: 100%; padding: 12px 35px 12px 12px; 
-      border: 2px solid #eee;
-      border-radius: 10px; font-size: 15px; background: #fafafa; 
-      outline: none; transition: all 0.3s ease; color: #333; font-weight: 700;
-    }
+    .input-group i { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: #aaa; font-size: 16px; z-index: 2; transition: color 0.3s; }
     
-    input:focus, select:focus, textarea:focus { 
-      border-color: #ff5722; background: #fff; box-shadow: 0 0 8px rgba(255,87,34,0.2);
-    }
+    input, select, textarea { width: 100%; padding: 12px 15px 12px 45px; border: 2px solid #eee; border-radius: 10px; font-size: 15px; background: #fafafa; outline: none; transition: all 0.3s ease; color: #333; font-weight: 700; }
+    
+    input:focus, select:focus, textarea:focus { border-color: #ff5722; background: #fff; box-shadow: 0 0 8px rgba(255,87,34,0.2); }
     input:focus + i { color: #ff5722; }
-    
     textarea { resize: none; height: 80px; padding-right: 15px; font-weight: 600; }
-
-    /* تخصيص القائمة المنسدلة */
-    select {
-      appearance: none; -webkit-appearance: none;
-      background-image: url('data:image/svg+xml;utf8,<svg fill="%23d32f2f" height="24" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M7 10l5 5 5-5z"/><path d="M0 0h24v24H0z" fill="none"/></svg>');
-      background-repeat: no-repeat; background-position: left 10px center; cursor: pointer;
-    }
+    
+    select { appearance: none; -webkit-appearance: none; background-image: url('data:image/svg+xml;utf8,<svg fill="%23d32f2f" height="24" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M7 10l5 5 5-5z"/><path d="M0 0h24v24H0z" fill="none"/></svg>'); background-repeat: no-repeat; background-position: left 10px center; cursor: pointer; }
     optgroup { font-weight: 900; color: #d32f2f; background-color: #ffebee; font-size: 15px; }
     option { padding: 10px; background-color: #fff; color: #333; font-weight: 600; }
-
-    /* حقول الأسعار */
-    .price-input {
-      background-color: #fff8e1 !important; border-color: #ffca28 !important;
-      color: #e65100 !important; font-weight: 900 !important; text-align: center;
-      font-size: 16px !important; cursor: not-allowed;
-    }
     
-    /* زر الحذف */
-    .remove-btn {
-      background: #ffebee; color: #d32f2f; border: none;
-      border-radius: 10px; padding: 12px; cursor: pointer; font-weight: bold;
-      width: 100%; margin-top: auto; transition: all 0.3s;
-      display: flex; justify-content: center; align-items: center;
-    }
+    .price-input { background-color: #fff8e1 !important; border-color: #ffca28 !important; color: #e65100 !important; font-weight: 900 !important; text-align: center; font-size: 16px !important; cursor: not-allowed; padding: 12px 5px !important; }
+    .remove-btn { background: #ffebee; color: #d32f2f; border: none; border-radius: 10px; padding: 12px; cursor: pointer; font-weight: bold; width: 100%; margin-top: auto; transition: all 0.3s; display: flex; justify-content: center; align-items: center; }
     .remove-btn:hover { background: #ef9a9a; color: #fff; transform: scale(1.05); }
-
-    /* زر إضافة صنف جديد */
-    .add-btn {
-      background: #fff3e0; color: #e65100; border: 2px dashed #ff9800;
-      border-radius: 12px; padding: 15px; font-weight: 900; font-size: 16px;
-      cursor: pointer; width: 100%; margin-bottom: 25px; transition: all 0.3s ease;
-      display: flex; justify-content: center; align-items: center; gap: 8px;
-    }
+    .add-btn { background: #fff3e0; color: #e65100; border: 2px dashed #ff9800; border-radius: 12px; padding: 15px; font-weight: 900; font-size: 16px; cursor: pointer; width: 100%; margin-bottom: 25px; transition: all 0.3s ease; display: flex; justify-content: center; align-items: center; gap: 8px; }
     .add-btn:hover { background: #ffe0b2; transform: translateY(-2px); }
-
-    /* المجموع الكلي */
-    .total-section {
-      background: linear-gradient(135deg, #e8f5e9, #c8e6c9); 
-      border: 2px solid #4caf50;
-      border-radius: 15px; padding: 20px; margin-bottom: 25px;
-      display: flex; justify-content: space-between; align-items: center;
-      box-shadow: 0 5px 15px rgba(76,175,80,0.2);
-    }
+    .total-section { background: linear-gradient(135deg, #e8f5e9, #c8e6c9); border: 2px solid #4caf50; border-radius: 15px; padding: 20px; margin-bottom: 25px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 5px 15px rgba(76,175,80,0.2); }
     .total-section label { margin: 0; font-size: 17px; color: #1b5e20; font-weight: 900; }
-    .total-display {
-      font-size: 26px !important; color: #1b5e20 !important; font-weight: 900 !important;
-      text-align: left; background: transparent !important; border: none !important; padding: 0 !important;
-      width: auto !important; letter-spacing: 1px;
-    }
-
-    /* حقول البيانات الشخصية */
+    .total-display { font-size: 26px !important; color: #1b5e20 !important; font-weight: 900 !important; text-align: left; background: transparent !important; border: none !important; padding: 0 !important; width: auto !important; letter-spacing: 1px; }
     .personal-info { border-top: 2px dashed #eee; padding-top: 20px; margin-bottom: 20px; }
-
-    /* زر الإرسال */
-    .submit-btn {
-      width: 100%; padding: 18px; border: none; border-radius: 12px;
-      background: linear-gradient(90deg, #b71c1c, #ff5722); color: white;
-      font-size: 20px; font-weight: 900; cursor: pointer; transition: all 0.3s;
-      box-shadow: 0 8px 20px rgba(211,47,47,0.4);
-      text-shadow: 0 1px 2px rgba(0,0,0,0.2);
-    }
+    .submit-btn { width: 100%; padding: 18px; border: none; border-radius: 12px; background: linear-gradient(90deg, #b71c1c, #ff5722); color: white; font-size: 20px; font-weight: 900; cursor: pointer; transition: all 0.3s; box-shadow: 0 8px 20px rgba(211,47,47,0.4); text-shadow: 0 1px 2px rgba(0,0,0,0.2); }
     .submit-btn:hover { transform: translateY(-3px); box-shadow: 0 12px 25px rgba(211,47,47,0.6); }
     .submit-btn:active { transform: translateY(1px); box-shadow: 0 5px 15px rgba(211,47,47,0.4); }
     .submit-btn:disabled { background: #ccc; cursor: not-allowed; box-shadow: none; transform: none; }
-    
     #status { text-align: center; margin-top: 15px; font-size: 16px; font-weight: 900; }
   </style>
 </head>
 <body>
-
   <div class="container">
     <div class="header">
       <i class="fa-solid fa-drumstick-bite"></i>
       <h1>شلال بازار</h1>
       <p>الجودة و لحم طازج</p>
-      <!-- رقم الهاتف -->
       <a href="tel:07509666777" class="contact-info" dir="ltr">
-        <i class="fa-solid fa-phone-volume"></i>
-        0750 966 6777
+        <i class="fa-solid fa-phone-volume"></i> 0750 966 6777
       </a>
     </div>
 
     <form id="myForm">
-      
-      <!-- حاوية الأصناف -->
-      <div id="items-container">
-        <!-- الأصناف تظهر هنا -->
-      </div>
-
-      <!-- زر إضافة صنف -->
+      <div id="items-container"></div>
       <button type="button" class="add-btn" onclick="addItemRow()">
         <i class="fa-solid fa-circle-plus"></i> إضافة صنف آخر للطلب
       </button>
 
-      <!-- المجموع الكلي -->
       <div class="total-section">
         <label>المبلغ الإجمالي:</label>
         <span id="grandTotal" class="total-display">0 د.ع</span>
       </div>
 
-      <!-- البيانات الشخصية -->
       <div class="personal-info">
         <label for="name">الاسم المشتري</label>
         <div class="input-group" style="margin-bottom: 15px;">
           <i class="fa-regular fa-user"></i>
           <input id="name" type="text" placeholder="اكتب اسمك هنا..." required>
         </div>
-
         <label for="phone">رقم الهاتف</label>
         <div class="input-group" style="margin-bottom: 15px;">
           <i class="fa-solid fa-phone"></i>
-          <input id="phone" type="tel" placeholder="07XXXXXXXXX" required>
+          <input id="phone" type="tel" dir="ltr" style="text-align: right;" placeholder="07XXXXXXXXX" required>
         </div>
-
         <label for="address">العنوان بالتفصيل</label>
         <div class="input-group" style="margin-bottom: 15px;">
           <i class="fa-solid fa-location-dot"></i>
           <input id="address" type="text" placeholder="المدينة، المنطقة، أقرب نقطة دالة" required>
         </div>
-
         <label for="notes">ملاحظات إضافية (اختياري)</label>
         <div class="input-group">
           <i class="fa-solid fa-comment-dots"></i>
@@ -242,7 +106,6 @@
   </div>
 
   <script>
-    // الرابط مؤقتاً كما هو (سنغيره لاحقاً)
     const WORKER_URL = "https://shalalbazar.phone3rashid.workers.dev"; 
 
     const form = document.getElementById("myForm");
@@ -255,22 +118,24 @@
       return `
         <div class="item-box">
           <div class="row">
-            <div class="col">
+            <div class="col" style="flex: 2;">
               <label>نوع اللحم</label>
               <div class="input-group">
                 <i class="fa-solid fa-cow"></i>
                 <select class="meat-type" required onchange="calculateTotals()">
                   <option value="" data-price="0">-- اختر النوع --</option>
                   
-                  <optgroup label="كولك (بقر) 🐄">
+                  <optgroup label="كولك (بقر)">
                     <option value="براسي كولك" data-price="12000">براسي كولك</option>
                     <option value="برزولي كولك" data-price="15000">برزولي كولك</option>
                     <option value="نرمة كولك" data-price="19500">نرمة كولك</option>
                     <option value="بندق" data-price="22000">بندق</option>
                     <option value="حبل خارجي" data-price="23000">حبل خارجي</option>
+                    <!-- تمت إضافة كوري هنا -->
+                    <option value="كوري (عضعوض)" data-price="13000">كوري (عضعوض)</option>
                   </optgroup>
                   
-                  <optgroup label="برخ (غنم) 🐑">
+                  <optgroup label="برخ (غنم)">
                     <option value="براسي برخي شفاندي" data-price="5000">براسي برخي شفاندي</option>
                     <option value="براسي برخ" data-price="11000">براسي برخ</option>
                     <option value="كوشتي برخي" data-price="20000">كوشتي برخي</option>
@@ -278,47 +143,43 @@
                     <option value="ران برخ" data-price="23000">ران برخ</option>
                   </optgroup>
                   
-                  <optgroup label="قيمة (مفروم) 🥩">
+                  <optgroup label="قيمة (مفروم)">
                     <option value="قيمة صافي" data-price="15500">قيمة صافي</option>
                     <option value="قيمة كباب" data-price="13000">قيمة كباب</option>
                     <option value="قيمة لحم عجين" data-price="5000">قيمة لحم عجين</option>
                   </optgroup>
 
-                  <optgroup label="ميلاك 🥩">
+                  <optgroup label="متنوعات (ميلاك، دينك، مشكل)">
                     <option value="ميلاك كولك" data-price="16000">ميلاك كولك</option>
                     <option value="ميلاك برخ" data-price="18000">ميلاك برخ</option>
-                  </optgroup>
-
-                  <optgroup label="مشكل 🍖">
-                    <option value="مشكل" data-price="14000">مشكل</option>
-                  </optgroup>
-
-                  <optgroup label="دينك 🥩">
                     <option value="دينك" data-price="16000">دينك</option>
+                    <option value="مشكل" data-price="14000">مشكل</option>
+                    <!-- تمت إضافة صيف هةستي و ضيق قولات هنا -->
+                    <option value="صيف هةستي" data-price="1000">صيف هةستي</option>
+                    <option value="ضيق قولات" data-price="2500">ضيق قولات</option>
                   </optgroup>
                   
                 </select>
               </div>
             </div>
-            <div class="col">
+            <div class="col" style="flex: 1;">
               <label>السعر (للكيلو)</label>
               <input type="text" class="unit-price price-input" readonly value="0">
             </div>
           </div>
-
           <div class="row" style="margin-bottom: 0;">
-            <div class="col">
+            <div class="col" style="flex: 1;">
               <label>الوزن (كيلو)</label>
               <div class="input-group">
                 <i class="fa-solid fa-weight-scale"></i>
                 <input type="number" class="weight-input" min="0.5" step="0.5" placeholder="مثال: 2" required oninput="calculateTotals()">
               </div>
             </div>
-            <div class="col">
+            <div class="col" style="flex: 1.8;">
               <label>سعر الصنف</label>
               <input type="text" class="item-total price-input" readonly value="0">
             </div>
-            <div class="col" style="max-width: 50px; justify-content: flex-end;">
+            <div class="col" style="max-width: 45px; justify-content: flex-end;">
                <button type="button" class="remove-btn" onclick="removeItem(this)" style="display:none;" title="حذف الصنف"><i class="fa-solid fa-trash"></i></button>
             </div>
           </div>
@@ -351,13 +212,11 @@
     function calculateTotals() {
       let grandTotal = 0;
       const boxes = document.querySelectorAll('.item-box');
-      
       boxes.forEach(box => {
         const select = box.querySelector('.meat-type');
         const weightInput = box.querySelector('.weight-input');
         const unitPriceInput = box.querySelector('.unit-price');
         const itemTotalInput = box.querySelector('.item-total');
-        
         const selectedOption = select.options[select.selectedIndex];
         const pricePerKg = parseFloat(selectedOption.getAttribute('data-price')) || 0;
         const weightValue = parseFloat(weightInput.value) || 0;
@@ -366,10 +225,8 @@
         
         const itemTotal = pricePerKg * weightValue;
         itemTotalInput.value = itemTotal > 0 ? itemTotal.toLocaleString('en-US') : "0";
-        
         grandTotal += itemTotal;
       });
-      
       grandTotalDisplay.textContent = grandTotal > 0 ? grandTotal.toLocaleString('en-US') + " د.ع" : "0 د.ع";
     }
 
@@ -377,21 +234,29 @@
 
     form.addEventListener("submit", async function(event) {
       event.preventDefault();
-      
       const boxes = document.querySelectorAll('.item-box');
+      let itemsData = [];
       let hasError = false;
 
       boxes.forEach(box => {
         const select = box.querySelector('.meat-type');
         const weightInput = box.querySelector('.weight-input');
+        const itemTotalInput = box.querySelector('.item-total');
+        
         if (select.value === "" || parseFloat(weightInput.value) <= 0) {
           hasError = true;
+        } else {
+          itemsData.push({
+            name: select.value,
+            weight: weightInput.value,
+            total: itemTotalInput.value
+          });
         }
       });
 
       if (hasError) {
         statusBox.style.color = "#d32f2f";
-        statusBox.textContent = "الرجاء اختيار نوع اللحم وإدخال وزن صحيح لكل صنف";
+        statusBox.textContent = "الرجاء اختيار النوع وإدخال وزن صحيح لكل صنف";
         return;
       }
 
@@ -399,12 +264,41 @@
       statusBox.textContent = "جاري إرسال الطلبية...";
       statusBox.style.color = "#333";
 
-      // محاكاة الإرسال للتجربة
-      setTimeout(() => {
-        statusBox.style.color = "#2e7d32";
-        statusBox.textContent = "تم إرسال طلبك بنجاح (تجربة تصميم)!";
+      const data = {
+        items: itemsData, 
+        grandTotal: grandTotalDisplay.textContent,
+        name: document.getElementById("name").value.trim(),
+        phone: document.getElementById("phone").value.trim(),
+        address: document.getElementById("address").value.trim(),
+        notes: document.getElementById("notes").value.trim() || "لا توجد ملاحظات"
+      };
+
+      try {
+        const res = await fetch(WORKER_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(data)
+        });
+
+        const result = await res.json();
+        
+        if (res.ok) {
+          statusBox.style.color = "#2e7d32";
+          statusBox.textContent = "تم إرسال طلبيتك بنجاح! سنتصل بك قريباً.";
+          form.reset();
+          itemsContainer.innerHTML = ''; 
+          addItemRow(); 
+          calculateTotals();
+        } else {
+          statusBox.style.color = "#d32f2f";
+          statusBox.textContent = "الخطأ: " + (result.error || "غير معروف");
+        }
+      } catch (err) {
+        statusBox.style.color = "#d32f2f";
+        statusBox.textContent = "تعذر الاتصال بالخادم";
+      } finally {
         sendBtn.disabled = false;
-      }, 1000);
+      }
     });
   </script>
 </body>
