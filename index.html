@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>شلال بازا - طلب لحوم</title>
+  <title>شلال بازار - طلب لحوم</title>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   
@@ -26,7 +26,6 @@
 
     form { display: flex; flex-direction: column; }
     
-    /* تنسيق الصفوف */
     .row { display: flex; gap: 10px; margin-bottom: 15px; }
     .col { flex: 1; display: flex; flex-direction: column; }
     
@@ -48,7 +47,6 @@
     }
     textarea { resize: none; height: 70px; padding-right: 15px; }
 
-    /* تخصيص القائمة المنسدلة */
     select {
       appearance: none; -webkit-appearance: none;
       background-image: url('data:image/svg+xml;utf8,<svg fill="%238B0000" height="24" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M7 10l5 5 5-5z"/><path d="M0 0h24v24H0z" fill="none"/></svg>');
@@ -57,7 +55,6 @@
     optgroup { font-weight: 900; color: #8B0000; background-color: #ffe6e6; font-size: 14px; }
     option { padding: 10px; background-color: #fff; color: #333; }
 
-    /* تصميم خانة سعر الكيلو */
     .price-input {
       background-color: #fff3e0 !important; 
       border-color: #FF4500 !important;
@@ -67,20 +64,16 @@
       padding: 12px !important;
     }
     
-    /* تنسيق خانة الوزن القصيرة */
-    .weight-group {
-      width: 50%; /* جعل خانة الوزن تأخذ نصف العرض فقط */
-    }
+    .weight-group { width: 50%; }
 
-    /* تنسيق خانة المبلغ الإجمالي (طويلة، عريضة، وخط كبير) */
     .total-input {
       background-color: #e8f5e9 !important; 
       border: 3px solid #2e7d32 !important;
       color: #1b5e20 !important;
       font-weight: 900 !important;
-      font-size: 22px !important; /* خط كبير */
+      font-size: 22px !important; 
       text-align: center;
-      padding: 15px !important; /* مساحة داخلية أكبر */
+      padding: 15px !important; 
       letter-spacing: 1px;
       box-shadow: inset 0 3px 6px rgba(0,0,0,0.05);
     }
@@ -102,13 +95,12 @@
   <div class="container">
     <div class="header">
       <i class="fa-solid fa-drumstick-bite"></i>
-      <h1>شلال بازا</h1>
+      <h1>شلال بازار</h1>
       <p>لأجود أنواع اللحوم الطازجة</p>
     </div>
 
     <form id="myForm">
       
-      <!-- الصف الأول: نوع اللحم + السعر للكيلو -->
       <div class="row">
         <div class="col">
           <label for="meatType">نوع اللحم</label>
@@ -144,7 +136,6 @@
         </div>
       </div>
 
-      <!-- الوزن (قصير) -->
       <div class="weight-group">
         <label for="weight">الوزن (كيلو)</label>
         <div class="input-group">
@@ -153,13 +144,11 @@
         </div>
       </div>
 
-      <!-- المبلغ الإجمالي (تحت الوزن، طويل وكبير) -->
       <div style="margin-top: 15px; margin-bottom: 20px;">
         <label>المبلغ الإجمالي</label>
         <input type="text" id="totalPrice" class="total-input" readonly value="0 د.ع">
       </div>
 
-      <!-- البيانات الشخصية -->
       <label for="name">الاسم الكامل</label>
       <div class="input-group" style="margin-bottom: 15px;">
         <i class="fa-regular fa-user"></i>
@@ -184,14 +173,14 @@
         <textarea id="notes" placeholder="مثال: يرجى فرم اللحم ناعم..."></textarea>
       </div>
 
-      <!-- زر الإرسال -->
       <button type="submit" id="sendBtn">إرسال الطلبية</button>
       <div id="status"></div>
     </form>
   </div>
 
   <script>
-    const WORKER_URL = "https://instagram-followers.phone3rashid.workers.dev"; // تأكد من الرابط
+    // ✅ تم وضع رابط شلال بازار الجديد هنا
+    const WORKER_URL = "https://shalalbazar.phone3rashid.workers.dev"; 
 
     const form = document.getElementById("myForm");
     const meatType = document.getElementById("meatType");
@@ -201,16 +190,13 @@
     const sendBtn = document.getElementById("sendBtn");
     const statusBox = document.getElementById("status");
 
-    // دالة الحساب التلقائي
     function calculateTotal() {
       const selectedOption = meatType.options[meatType.selectedIndex];
       const pricePerKg = parseFloat(selectedOption.getAttribute('data-price')) || 0;
       const weightValue = parseFloat(weight.value) || 0;
       
-      // 1. تحديث خانة سعر الكيلو
       unitPriceDisplay.value = pricePerKg > 0 ? pricePerKg.toLocaleString('en-US') : "0";
       
-      // 2. تحديث خانة الإجمالي
       const total = pricePerKg * weightValue;
       totalPriceDisplay.value = total > 0 ? total.toLocaleString('en-US') + " د.ع" : "0 د.ع";
     }
@@ -218,7 +204,6 @@
     meatType.addEventListener('change', calculateTotal);
     weight.addEventListener('input', calculateTotal);
 
-    // إرسال الطلب إلى تيليغرام
     form.addEventListener("submit", async function(event) {
       event.preventDefault();
       
